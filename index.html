@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Conditional Tense Master Class</title>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        :root {
+            /* --- PALETA VIBRANTE (SOUL) --- */
+            --primary-gradient: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            
+            --soul-purple: #9b59b6;
+            --soul-orange: #e67e22;
+            --soul-green: #2ecc71;
+            --soul-red: #e74c3c;
+            --soul-teal: #1abc9c;
+            
+            --primary-blue: #007bff;
+            --dark-blue: #0056b3;
+            
+            /* UI */
+            --bg-color: #f0f4f8;
+            --container-bg: #ffffff;
+            --text-color: #2c3e50;
+            --header-bg: var(--primary-gradient);
+            --card-bg: #ffffff;
+            --card-border: #e1e8ed;
+            --tab-inactive: #f1f1f1;
+            --tab-text: #7f8c8d;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+            --radius: 20px;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #ecf0f1;
+            --header-bg: linear-gradient(135deg, #0d47a1, #1565c0);
+            --card-bg: #2d2d2d;
+            --card-border: #444;
+            --tab-inactive: #2c3e50;
+            --tab-text: #bdc3c7;
+            --shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 15px; display: flex; justify-content: center; }
+        
+        .container { 
+            width: 100%; max-width: 950px; 
+            background: var(--container-bg); border-radius: var(--radius); 
+            box-shadow: var(--shadow); overflow: hidden; 
+            min-height: 90vh; display: flex; flex-direction: column; 
+            position: relative;
+        }
+
+        /* HEADER */
+        header { 
+            background: var(--header-bg); color: white; padding: 30px 20px; 
+            text-align: center; position: relative; 
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .header-top { width: 100%; display: flex; justify-content: flex-end; position: absolute; top: 15px; right: 20px; gap: 10px; }
+        .emoji-btn { background: rgba(255,255,255,0.2); border: none; font-size: 1.5rem; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; backdrop-filter: blur(5px); }
+        .emoji-btn:hover { transform: scale(1.1); background: rgba(255,255,255,0.3); }
+        .main-emoji { font-size: 4.5rem; animation: float 3s infinite ease-in-out; margin-bottom: 5px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+        header h1 { margin: 0; font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+        header p { margin: 5px 0 0; opacity: 0.9; font-size: 1rem; }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        /* TABS */
+        .tabs { display: flex; background: var(--tab-inactive); border-bottom: 2px solid var(--card-border); overflow-x: auto; scrollbar-width: none; padding: 10px 10px 0 10px; gap: 5px; }
+        .tab-btn { flex: 1; padding: 12px 10px; border: none; background: transparent; font-size: 0.95rem; font-weight: 600; color: var(--tab-text); cursor: pointer; transition: all 0.3s; white-space: nowrap; display:flex; align-items:center; justify-content:center; gap:5px; border-radius: 12px 12px 0 0; }
+        .tab-btn.active { background: var(--container-bg); color: var(--primary-blue); box-shadow: 0 -3px 8px rgba(0,0,0,0.05); }
+        
+        .content-area { padding: 25px; flex: 1; overflow-y: auto; display: none; animation: fadeIn 0.3s ease; background: var(--container-bg); }
+        .content-area.active { display: block; }
+
+        /* GENERAL CARDS */
+        .card { 
+            background: var(--light-gray-bg); border-radius: 16px; padding: 20px; margin-bottom: 25px; 
+            border-left: 6px solid var(--primary-blue); box-shadow: 0 4px 8px rgba(0,0,0,0.05); 
+            position: relative;
+        }
+        .card.purple { border-left-color: var(--soul-purple); }
+        .card.orange { border-left-color: var(--soul-orange); }
+        .card.green { border-left-color: var(--soul-green); }
+        .card.red { border-left-color: var(--soul-red); }
+
+        .card h3 { margin-top: 0; color: var(--text-color); display: flex; justify-content: space-between; align-items: center; font-size: 1.2rem; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 10px; margin-bottom: 15px; }
+
+        /* --- VISUAL LEARNER ELEMENTS --- */
+        /* Mini-Flashcards for Irregular Stems */
+        .stem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 15px; margin-top:15px; }
+        
+        /* Interactive Small Flip Card */
+        .mini-flip-card {
+            background-color: transparent;
+            width: 100%; height: 110px;
+            perspective: 1000px; cursor: pointer;
+        }
+        .mini-flip-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.6s; transform-style: preserve-3d;
+            border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .mini-flip-card.flipped .mini-flip-inner { transform: rotateY(180deg); }
+        
+        .mini-front, .mini-back {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border-radius: 12px; padding: 5px;
+        }
+        .mini-front { background-color: var(--container-bg); border: 2px solid var(--card-border); color: var(--text-color); }
+        .mini-back { transform: rotateY(180deg); color: white; font-weight: bold; }
+        
+        /* Group Colors for Backs */
+        .grp-d .mini-back { background-color: var(--soul-orange); }
+        .grp-e .mini-back { background-color: var(--soul-purple); }
+        .grp-s .mini-back { background-color: var(--soul-red); }
+
+        .pattern-header { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+        .explain-btn { width: 100%; margin-top: 15px; padding: 10px; border: none; border-radius: 12px; background: #eef2f7; color: #555; font-weight: bold; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition:0.2s; }
+        .explain-btn:hover { background: #dfe4ea; transform:translateY(-2px); }
+
+        /* --- INTERACTIVE BANK (Grid + MiniFlashcards) --- */
+        .filter-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 15px; scrollbar-width: none; }
+        .filter-pill { padding: 6px 14px; border-radius: 20px; background: var(--container-bg); border: 1px solid var(--border-color); cursor: pointer; font-weight: 600; font-size: 0.9rem; white-space: nowrap; transition: 0.2s; }
+        .filter-pill.active { background: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+        
+        .bank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .scenario-card {
+            background: var(--container-bg); border: 1px solid var(--card-border); border-radius: 16px; 
+            padding: 15px; position: relative; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .scenario-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); border-color: var(--primary-blue); }
+        
+        .sc-icon { font-size: 2.5rem; margin-bottom: 10px; transition:0.3s; }
+        .scenario-card:hover .sc-icon { transform:scale(1.2); }
+        
+        .sc-tag { 
+            font-size: 0.7rem; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;
+            padding: 4px 8px; border-radius: 10px; margin-bottom: 8px; width: 100%;
+        }
+        .tag-polite { background: rgba(46, 204, 113, 0.15); color: var(--soul-green); }
+        .tag-dreams { background: rgba(155, 89, 182, 0.15); color: var(--soul-purple); }
+        .tag-pro { background: rgba(230, 126, 34, 0.15); color: var(--soul-orange); }
+        .tag-advice { background: rgba(231, 76, 60, 0.15); color: var(--soul-red); }
+
+        .sc-es { font-weight: 800; font-size: 1.1rem; color: var(--dark-blue); line-height:1.2; margin-bottom: 5px; }
+        .sc-en { font-size: 0.85rem; color: #7f8c8d; font-style: italic; }
+        .sc-play { position: absolute; top: 10px; right: 10px; color: var(--primary-blue); opacity: 0.3; }
+        .scenario-card:hover .sc-play { opacity: 1; transform: scale(1.2); }
+
+        /* --- MODAL RICOS --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(4px); }
+        .modal-content { 
+            background: var(--container-bg); padding: 0; border-radius: 24px; width: 90%; max-width: 500px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3); animation: slideUp 0.3s ease; position: relative; overflow: hidden;
+        }
+        .modal-header { padding: 20px; background: var(--light-gray-bg); display: flex; align-items: center; gap: 15px; border-bottom: 1px solid var(--card-border); }
+        .modal-icon { font-size: 2rem; }
+        .modal-body { padding: 25px; font-size: 1rem; line-height: 1.6; color: var(--text-color); }
+        .modal-close { position: absolute; top: 15px; right: 20px; border: none; background: none; font-size: 2rem; cursor: pointer; color: #aaa; line-height: 1; }
+        
+        .visual-diagram { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 20px 0; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 2px dashed #ddd; font-weight: bold; }
+        .v-step { padding: 8px 12px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .v-arrow { color: var(--soul-orange); font-size: 1.2rem; }
+
+        /* --- PRACTICE & FLASHCARDS (Existing Styles) --- */
+        .quiz-opt { display: block; width: 100%; padding: 15px; margin: 10px 0; background: var(--container-bg); border: 2px solid var(--card-border); border-radius: 12px; text-align: left; cursor: pointer; transition: 0.2s; font-size: 1rem; color: var(--text-color); font-weight: 500; }
+        .quiz-opt:hover { background: #e3f2fd; border-color: var(--primary-blue); }
+        .quiz-opt.correct { background: #d4edda; border-color: var(--soul-green); color: #155724; }
+        .quiz-opt.incorrect { background: #f8d7da; border-color: var(--soul-red); color: #721c24; }
+
+        .story-select { border: 2px solid var(--soul-purple); padding: 5px 10px; border-radius: 6px; font-weight: bold; color: var(--soul-purple); margin: 0 5px; background: var(--container-bg); cursor: pointer; }
+        .story-btn { width: 100%; margin-top: 15px; padding: 12px; background: var(--soul-purple); color: white; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+
+        .drag-item { background: var(--container-bg); border: 2px solid var(--soul-orange); color: var(--soul-orange); padding: 10px 20px; border-radius: 30px; cursor: grab; font-weight: bold; margin: 8px; display: inline-block; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .drop-zone { background: #fff8e1; border: 3px dashed var(--soul-orange); border-radius: 16px; padding: 20px; min-height: 120px; margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; transition: background 0.3s; }
+
+        .flashcard-container { perspective: 1000px; width: 100%; max-width: 400px; height: 280px; margin: 20px auto; cursor: pointer; }
+        .flashcard { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 15px 35px rgba(0,0,0,0.15); border-radius: 24px; }
+        .is-flipped .flashcard { transform: rotateY(180deg); }
+        .fc-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 24px; padding: 30px; text-align: center; background: var(--container-bg); border: 1px solid rgba(0,0,0,0.1); }
+        .fc-front { background: radial-gradient(circle at top right, #ffffff, #f0f4f8); font-size: 1.8rem; color: var(--dark-blue); font-weight: 800; }
+        .fc-back { transform: rotateY(180deg); background: var(--header-bg); color: white; }
+
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .lang-text { transition: all 0.3s; }
+        
+        /* Utils */
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; margin-bottom: 25px; background: #000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 2px solid white; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+        .lego-container { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 15px; }
+        .lego-piece { padding: 10px 15px; border-radius: 8px; color: white; font-weight: bold; text-align: center; display: flex; flex-direction: column; box-shadow: 0 3px 0 rgba(0,0,0,0.2); }
+        .lego-main { font-size: 1.1rem; } .lego-sub { font-size: 0.75rem; font-weight: normal; opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-top">
+            <button class="emoji-btn" onclick="app.toggleLanguage()" title="Translate">🌐</button>
+            <button class="emoji-btn" onclick="app.toggleTheme()" title="Theme">🎨</button>
+        </div>
+        <div class="main-emoji">🔮</div>
+        <h1 class="lang-text" data-es="El Condicional" data-en="The Conditional Tense">El Condicional</h1>
+        <p class="lang-text" data-es="Clase Maestra (Would / Podría)" data-en="Master Class (Would / Could)">Clase Maestra (Would / Podría)</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active lang-text" onclick="app.openTab('context')" id="tab-context" data-es="💡 Contexto" data-en="💡 Context">💡 Contexto</button>
+        <button class="tab-btn lang-text" onclick="app.openTab('structure')" id="tab-structure" data-es="🏗️ Estructura" data-en="🏗️ Structure">🏗️ Estructura</button>
+        <button class="tab-btn lang-text" onclick="app.openTab('bank')" id="tab-bank" data-es="💬 Banco" data-en="💬 Bank">💬 Banco</button>
+        <button class="tab-btn lang-text" onclick="app.openTab('practice')" id="tab-practice" data-es="🧩 Práctica" data-en="🧩 Practice">🧩 Práctica</button>
+        <button class="tab-btn lang-text" onclick="app.openTab('flashcards')" id="tab-cards" data-es="🃏 Tarjetas" data-en="🃏 Cards">🃏 Tarjetas</button>
+    </div>
+
+    <!-- TAB 1: CONTEXTO -->
+    <div id="context" class="content-area active">
+        <!-- Visual Learners Icons -->
+        <div style="display:flex; justify-content:space-around; margin-bottom:30px; text-align:center;">
+            <div><i class="fas fa-cloud-moon" style="font-size:2.5rem; color:var(--soul-purple); margin-bottom:5px; animation:float 3s infinite;"></i><br><span style="font-weight:bold;" class="lang-text" data-es="Sueños" data-en="Dreams">Sueños</span></div>
+            <div><i class="fas fa-handshake" style="font-size:2.5rem; color:var(--soul-orange); margin-bottom:5px; animation:float 3s infinite 1s;"></i><br><span style="font-weight:bold;" class="lang-text" data-es="Cortesía" data-en="Politeness">Cortesía</span></div>
+            <div><i class="fas fa-dice" style="font-size:2.5rem; color:var(--soul-green); margin-bottom:5px; animation:float 3s infinite 2s;"></i><br><span style="font-weight:bold;" class="lang-text" data-es="Hipótesis" data-en="Hypothesis">Hipótesis</span></div>
+        </div>
+
+        <div class="video-wrapper">
+            <iframe src="https://drive.google.com/file/d/1pbySQFS4MR4v7ByTDny0VlG8I9HiSs8Z/preview" allow="autoplay" allowfullscreen></iframe>
+        </div>
+
+        <div class="card purple">
+            <h3 class="lang-text" data-es="La Fórmula Mágica 🧬" data-en="The Magic Formula 🧬">La Fórmula Mágica 🧬</h3>
+            <p class="lang-text" style="text-align:center; color:#666;" data-es="Para verbos regulares, ¡es muy fácil!" data-en="For regular verbs, it's very easy!">Para verbos regulares, ¡es muy fácil!</p>
+            
+            <div class="lego-container">
+                <div class="lego-piece" style="background:var(--soul-orange);">
+                    <span class="lego-main lang-text" data-es="Verbo Infinitivo" data-en="Infinitive Verb">Verbo Infinitivo</span>
+                    <span class="lego-sub">(hablar, comer, vivir)</span>
+                </div>
+                <div class="lego-piece" style="background:#555;">+</div>
+                <div class="lego-piece" style="background:var(--soul-purple);">
+                    <span class="lego-main">ía, ías, ía...</span>
+                    <span class="lego-sub">(Terminación)</span>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:10px;"><em>Ej: Viajar<strong>ía</strong> (I would travel)</em></p>
+        </div>
+
+        <div class="card red">
+            <h3 class="lang-text" data-es="Nivel de Cortesía 🌡️" data-en="Politeness Level 🌡️">Nivel de Cortesía 🌡️</h3>
+            <p class="lang-text" style="text-align:center; color:#666; margin-bottom:15px;" data-es="El condicional hace que tus peticiones suenen más amables." data-en="The conditional makes your requests sound more polite.">El condicional hace que tus peticiones suenen más amables.</p>
+            
+            <div style="display:flex; justify-content:space-between; text-align:center; font-weight:bold; font-size:0.9rem;">
+                <div style="flex:1;">
+                    <div style="font-size:1.5rem; margin-bottom:5px;">✋</div>
+                    <span style="color:var(--soul-red)" class="lang-text" data-es="Directo" data-en="Direct">Directo</span><br>
+                    <small style="opacity:0.7">"Quiero..."</small>
+                </div>
+                <div style="flex:1;">
+                    <div style="font-size:1.5rem; margin-bottom:5px;">😐</div>
+                    <span style="color:var(--soul-orange)" class="lang-text" data-es="Formal" data-en="Formal">Formal</span><br>
+                    <small style="opacity:0.7">"Quisiera..."</small>
+                </div>
+                <div style="flex:1;">
+                    <div style="font-size:1.5rem; margin-bottom:5px;">🥰</div>
+                    <span style="color:var(--soul-green)" class="lang-text" data-es="Cortés" data-en="Polite">Cortés</span><br>
+                    <small style="opacity:0.7">"Podría..."</small>
+                </div>
+            </div>
+            <div style="height:12px; background: linear-gradient(90deg, var(--soul-red), var(--soul-orange), var(--soul-green)); border-radius:10px; margin-top:10px; position:relative;">
+                <i class="fas fa-caret-up" style="position:absolute; right:15%; bottom:-18px; color:var(--soul-green); font-size:1.5rem;"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: ESTRUCTURA (VISUAL RICH) -->
+    <div id="structure" class="content-area">
+        <h3 style="text-align:center; color:var(--primary-blue); margin-bottom:20px;" class="lang-text" data-es="Patrones Irregulares" data-en="Irregular Patterns">Patrones Irregulares</h3>
+        
+        <div class="pattern-grid">
+            <!-- Grupo D -->
+            <div class="pattern-card grp-d" style="border-color:var(--soul-orange);">
+                <div class="pattern-header" style="color:var(--soul-orange);">
+                    <div class="pattern-icon" style="background:var(--soul-orange);">D</div>
+                    <span class="lang-text" data-es="Grupo D (La Intrusa)" data-en="Group D (Intruder)">Grupo D (La Intrusa)</span>
+                </div>
+                <div class="stem-grid" id="stems-d"></div>
+                <button class="explain-btn" onclick="app.openModal('d')"><i class="fas fa-book-open"></i> <span class="lang-text" data-es="Ver Explicación Visual" data-en="See Visual Explanation">Ver Explicación Visual</span></button>
+            </div>
+
+            <!-- Grupo E -->
+            <div class="pattern-card grp-e" style="border-color:var(--soul-purple);">
+                <div class="pattern-header" style="color:var(--soul-purple);">
+                    <div class="pattern-icon" style="background:var(--soul-purple);">E</div>
+                    <span class="lang-text" data-es="Grupo E (Adiós Vocal)" data-en="Group E (Bye Vowel)">Grupo E (Adiós Vocal)</span>
+                </div>
+                <div class="stem-grid" id="stems-e"></div>
+                <button class="explain-btn" onclick="app.openModal('e')"><i class="fas fa-book-open"></i> <span class="lang-text" data-es="Ver Explicación Visual" data-en="See Visual Explanation">Ver Explicación Visual</span></button>
+            </div>
+
+            <!-- Grupo S -->
+            <div class="pattern-card grp-s" style="border-color:var(--soul-red);">
+                <div class="pattern-header" style="color:var(--soul-red);">
+                    <div class="pattern-icon" style="background:var(--soul-red);">S</div>
+                    <span class="lang-text" data-es="Raíz Corta" data-en="Short Root">Raíz Corta</span>
+                </div>
+                <div class="stem-grid" id="stems-s"></div>
+                <button class="explain-btn" onclick="app.openModal('s')"><i class="fas fa-book-open"></i> <span class="lang-text" data-es="Ver Explicación Visual" data-en="See Visual Explanation">Ver Explicación Visual</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: BANCO (RICH INTERACTIVE GRID) -->
+    <div id="bank" class="content-area">
+        <div class="filter-bar">
+            <button class="filter-pill active" onclick="app.filterBank('all')">Todos</button>
+            <button class="filter-pill" onclick="app.filterBank('polite')">Cortesía</button>
+            <button class="filter-pill" onclick="app.filterBank('dreams')">Sueños</button>
+            <button class="filter-pill" onclick="app.filterBank('pro')">Profesional</button>
+            <button class="filter-pill" onclick="app.filterBank('advice')">Consejos</button>
+        </div>
+        <div class="bank-grid" id="bank-container"></div>
+    </div>
+
+    <!-- TAB 4: PRÁCTICA -->
+    <div id="practice" class="content-area">
+        <!-- QUIZ -->
+        <div class="card">
+            <h3 style="color:var(--primary-blue);">1. Cuestionario 🧠</h3>
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px; color:#666; font-size:0.9rem;">
+                <span id="quiz-progress">P: 1/20</span>
+                <span id="quiz-score">Puntos: 0</span>
+            </div>
+            <div id="quiz-content"></div>
+        </div>
+
+        <!-- STORIES -->
+        <div class="card purple">
+            <h3 style="color:var(--soul-purple);">2. Historias 📖</h3>
+            <div id="story-container" style="line-height:2; text-align:justify; font-size:1.05rem;"></div>
+            <div style="text-align:center; margin-top:20px; display:flex; gap:10px; justify-content:center;">
+                <button class="emoji-btn" onclick="app.prevStory()" style="display:inline-flex; background:#eee; color:#333; width:40px; height:40px;">⬅️</button>
+                <span id="story-counter" style="margin:auto 0; font-weight:bold;"></span>
+                <button class="emoji-btn" onclick="app.nextStory()" style="display:inline-flex; background:#eee; color:#333; width:40px; height:40px;">➡️</button>
+            </div>
+            <button class="explain-btn" style="background:var(--soul-purple); color:white; justify-content:center; font-size:1rem;" onclick="app.checkStory()">Verificar</button>
+        </div>
+
+        <!-- DRAG & DROP -->
+        <div class="card orange">
+            <h3 style="color:var(--soul-orange);">3. Clasificación 👐</h3>
+            <div id="drag-source" style="text-align:center; margin-bottom:15px;"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="drop-zone" id="dz-regular" onclick="app.handleDrop('regular')" style="border-color:var(--soul-green); background:#f0fff4;">
+                    <h4 style="color:var(--soul-green); text-align:center;">Regular</h4>
+                </div>
+                <div class="drop-zone" id="dz-irregular" onclick="app.handleDrop('irregular')" style="border-color:var(--soul-red); background:#fff5f5;">
+                    <h4 style="color:var(--soul-red); text-align:center;">Irregular</h4>
+                </div>
+            </div>
+            <div id="drag-feedback" style="text-align:center; font-weight:bold; margin-top:10px; height:20px;"></div>
+        </div>
+    </div>
+
+    <!-- TAB 5: FLASHCARDS -->
+    <div id="flashcards" class="content-area">
+        <h2 style="text-align:center; color:var(--primary-blue);">Tarjetas de Memoria</h2>
+        <div class="flashcard-container" id="fc-wrapper">
+            <div class="flashcard">
+                <div class="fc-face fc-front">
+                    <div id="fc-card-front" style="font-size:1.8rem; font-weight:800;">...</div>
+                    <div style="font-size:0.9rem; color:#999; margin-top:20px;" class="lang-text" data-es="(Toca para girar)" data-en="(Tap to flip)">(Toca para girar)</div>
+                </div>
+                <div class="fc-face fc-back">
+                    <div id="fc-card-back" style="font-size:1.5rem;">...</div>
+                    <button class="emoji-btn" id="fc-audio-btn" style="margin-top:25px; background:white; color:black; width:50px; height:50px;">🔊</button>
+                </div>
+            </div>
+        </div>
+        <div style="display:flex; justify-content:center; gap:30px; margin-top:20px;">
+            <button class="emoji-btn" onclick="app.prevCard()" style="background:#e0e0e0; color:black;">⬅️</button>
+            <span id="fc-counter" style="font-weight:bold; align-self:center;">1/20</span>
+            <button class="emoji-btn" onclick="app.nextCard()" style="background:#e0e0e0; color:black;">➡️</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- RICH MODAL -->
+<div class="modal-overlay" id="info-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-icon" id="modal-icon">🤓</div>
+            <h2 id="modal-title" style="margin:0; color:var(--primary-blue);">Regla</h2>
+            <button class="modal-close" onclick="app.closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<script>
+    /* --- DATASET --- */
+    const DATA = {
+        stems: {
+            d: [ {inf:"Poner", stem:"Pondr"}, {inf:"Tener", stem:"Tendr"}, {inf:"Salir", stem:"Saldr"}, {inf:"Venir", stem:"Vendr"} ],
+            e: [ {inf:"Poder", stem:"Podr"}, {inf:"Saber", stem:"Sabr"}, {inf:"Querer", stem:"Querr"} ],
+            s: [ {inf:"Hacer", stem:"Har"}, {inf:"Decir", stem:"Dir"} ]
+        },
+        explanations: {
+            d: {es: "<b>Regla +D:</b> La vocal del infinitivo (e/i) se reemplaza por una 'd'.<br>Ej: Poner -> Pondría.", en: "<b>Rule +D:</b> The vowel is replaced by 'd'.<br>Ex: Poner -> Pondría."},
+            e: {es: "<b>Regla -E:</b> Se elimina la 'e' de la terminación.<br>Ej: Poder -> Podría.", en: "<b>Rule -E:</b> The 'e' is dropped.<br>Ex: Poder -> Podría."},
+            s: {es: "<b>Raíz Corta:</b> La raíz cambia drásticamente.<br>Ej: Hacer -> Haría.", en: "<b>Short Root:</b> The root changes drastically.<br>Ex: Hacer -> Haría."}
+        },
+        // Expanded Bank
+        bank: [
+            {es:"¿Podrías ayudarme?", en:"Could you help me?", cat:"polite", icon:"❓", tag:"class-polite"},
+            {es:"Me gustaría ir", en:"I would like to go", cat:"polite", icon:"🤝", tag:"class-polite"},
+            {es:"Yo viajaría", en:"I would travel", cat:"dreams", icon:"✈️", tag:"class-dreams"},
+            {es:"Compraría una casa", en:"I would buy a house", cat:"dreams", icon:"🏠", tag:"class-dreams"},
+            {es:"Yo estudiaría más", en:"I would study more", cat:"pro", icon:"📚", tag:"class-pro"},
+            {es:"Trabajaría allí", en:"I would work there", cat:"pro", icon:"💼", tag:"class-pro"},
+            {es:"Sería genial", en:"It would be great", cat:"dreams", icon:"🌟", tag:"class-dreams"},
+            {es:"Tendría cuidado", en:"I would be careful", cat:"advice", icon:"⚠️", tag:"class-pro"},
+            {es:"Deberías comer", en:"You should eat", cat:"advice", icon:"🍎", tag:"class-polite"},
+            {es:"Yo dormiría", en:"I would sleep", cat:"advice", icon:"🛌", tag:"class-dreams"},
+            {es:"Amaría eso", en:"I would love that", cat:"dreams", icon:"❤️", tag:"class-dreams"},
+            {es:"Quisiera agua", en:"I would want water", cat:"polite", icon:"💧", tag:"class-polite"}
+        ],
+        quiz: [
+            {q: "Si tuviera dinero, yo _______ un coche.", q_en:"If I had money, I _______ a car.", sub: "It is important to study.", sub_en: "Es importante estudiar.", opts: ["compraría", "compraba", "compré"], a: 0},
+            {q: "Ella dijo que _______ mañana.", q_en:"She said she _______ tomorrow.", sub: "", sub_en:"", opts: ["vendría", "venga", "viene"], a: 0},
+            {q: "¿_______ tú ayudarme?", q_en:"_______ you help me?", sub:"", sub_en:"", opts: ["Podías", "Podrías", "Pudiste"], a: 1},
+            {q: "Nosotros _______ la verdad.", q_en:"We _______ the truth.", sub:"", sub_en:"", opts: ["deciríamos", "diríamos", "dijimos"], a: 1},
+            {q: "Yo en tu lugar, no lo _______.", q_en:"If I were you, I _______ it.", sub:"", sub_en:"", opts: ["hacía", "haría", "haga"], a: 1},
+            {q: "Ellos _______ más tiempo.", q_en:"They _______ more time.", sub: "", sub_en:"", opts: ["tendrían", "tenían", "tengan"], a: 0},
+            {q: "Me _______ ir a la playa.", q_en:"I _______ to go to the beach.", sub: "", sub_en:"", opts: ["gustaba", "gustó", "gustaría"], a: 2},
+            {q: "Tú _______ muy bien aquí.", q_en:"You _______ very well here.", sub: "", sub_en:"", opts: ["vivirías", "vivías", "vives"], a: 0},
+            {q: "Él _______ si pudiera.", q_en:"He _______ if he could.", sub: "", sub_en:"", opts: ["saldría", "salía", "saliera"], a: 0},
+            {q: "¿Qué _______ tú?", q_en:"What _______ you?", sub: "", sub_en:"", opts: ["hacías", "harías", "hiciste"], a: 1},
+            {q: "Creo que _______ llover.", q_en:"I think it could rain.", sub: "", sub_en:"", opts: ["podría", "podía", "pudo"], a: 0},
+            {q: "Nosotros _______ la respuesta.", q_en:"We _______ the answer.", sub: "", sub_en:"", opts: ["sabíamos", "sabríamos", "supimos"], a: 1},
+            {q: "Yo me _______ ese abrigo.", q_en:"I _______ that coat.", sub: "", sub_en:"", opts: ["pondría", "ponía", "puse"], a: 0},
+            {q: "Ella _______ viajar.", q_en:"She _______ to travel.", sub: "", sub_en:"", opts: ["querría", "quería", "quiso"], a: 0},
+            {q: "No _______ problemas.", q_en:"There _______ no problems.", sub: "", sub_en:"", opts: ["habría", "había", "hubo"], a: 0},
+            {q: "¿Tú _______ eso?", q_en:"_______ you _______ that?", sub: "", sub_en:"", opts: ["harías", "hacías", "hiciste"], a: 0},
+            {q: "Sería genial si _______ sol.", q_en:"It would be great if it _______ sunny.", sub: "", sub_en:"", opts: ["hiciera", "haría", "hizo"], a: 0},
+            {q: "Ellos _______ felices.", q_en:"They _______ happy.", sub: "", sub_en:"", opts: ["estarían", "estaban", "estuvieron"], a: 0},
+            {q: "Yo no _______ nada.", q_en:"I _______ nothing.", sub: "", sub_en:"", opts: ["diría", "decía", "dije"], a: 0},
+            {q: "¿Te _______ venir?", q_en:"_______ you _______ to come?", sub: "", sub_en:"", opts: ["gustaría", "gustaba", "gustó"], a: 0}
+        ],
+        stories: [
+            {
+                title: "La Lotería", title_en: "The Lottery",
+                text: "Si ganara la lotería... Primero, yo {1} una mansión. También {2} por el mundo. Nosotros {3} a Japón. Yo no {4} más. ¡{5} increíble!",
+                text_en: "If I won the lottery... First, I {1} a mansion. Also I {2} the world. We {3} to Japan. I {4} anymore. It {5} incredible!",
+                opts: {1:["compraría","compraba","compré"], 2:["viajaría","viajaba","viajé"], 3:["iríamos","íbamos","fuimos"], 4:["trabajaría","trabajaba","trabajé"], 5:["sería","era","fue"]},
+                ans: {1:"compraría", 2:"viajaría", 3:"iríamos", 4:"trabajaría", 5:"sería"}
+            },
+            {
+                title: "El Restaurante", title_en: "The Restaurant",
+                text: "Cliente: '¿{1} traerme el menú?'. Mesero: 'Claro. ¿Qué le {2} tomar?'. Cliente: 'Yo {3} agua'.",
+                text_en: "Client: '{1} you bring the menu?'. Waiter: 'Sure. What {2} you drink?'. Client: 'I {3} water'.",
+                opts: {1:["podría","puedes","podía"], 2:["gustaría","gusta","gustaba"], 3:["tomaría","tomo","tomaba"]},
+                ans: {1:"podría", 2:"gustaría", 3:"tomaría"}
+            }
+        ],
+        drag: [
+            {text:"Hablaría", type:"regular"}, {text:"Tendría", type:"irregular"}, {text:"Comería", type:"regular"},
+            {text:"Haría", type:"irregular"}, {text:"Viviría", type:"regular"}, {text:"Podría", type:"irregular"},
+            {text:"Saldría", type:"irregular"}, {text:"Pondría", type:"irregular"}, {text:"Diría", type:"irregular"},
+            {text:"Viajaría", type:"regular"}, {text:"Sería", type:"regular"}, {text:"Estaría", type:"regular"},
+            {text:"Vendría", type:"irregular"}, {text:"Sabría", type:"irregular"}, {text:"Querría", type:"irregular"}
+        ],
+        flashcards: [
+            {en: "I would speak", es: "Yo hablaría"}, {en: "He would live", es: "Él viviría"}, 
+            {en: "We would have", es: "Tendríamos"}, {en: "They would put", es: "Pondrían"},
+            {en: "I could", es: "Podría"}, {en: "She would say", es: "Diría"},
+            {en: "We would do", es: "Haríamos"}, {en: "You would want", es: "Querrías"},
+            {en: "It would be", es: "Sería"}, {en: "There would be", es: "Habría"}, 
+            {en: "I would go", es: "Iría"}, {en: "You would know", es: "Sabrías"}, 
+            {en: "They would come", es: "Vendrían"}, {en: "She would leave", es: "Saldría"},
+            {en: "It would be worth", es: "Valdría"}, {en: "We would fit", es: "Cabríamos"}, 
+            {en: "I would like", es: "Me gustaría"}, {en: "You would love", es: "Te encantaría"}, 
+            {en: "They would travel", es: "Viajarían"}, {en: "You would eat", es: "Tú comerías"}
+        ]
+    };
+
+    const app = {
+        lang: 'es',
+        state: { quizIdx: 0, quizScore: 0, storyIdx: 0, fcIdx: 0, dragSelected: null },
+
+        init: function() {
+            this.updateAll();
+            document.addEventListener('touchstart', function() {}, {passive: true});
+        },
+
+        updateAll: function() {
+            this.updateUILanguage();
+            this.renderStructure();
+            this.renderBank(); // FIXED: using defined method
+            this.renderQuiz();
+            this.renderStory();
+            this.renderDrag();
+            this.renderFlashcard();
+        },
+
+        toggleTheme: function() { document.body.classList.toggle('dark-mode'); },
+        
+        toggleLanguage: function() {
+            this.lang = this.lang === 'es' ? 'en' : 'es';
+            this.updateAll();
+        },
+
+        updateUILanguage: function() {
+            const isEs = this.lang === 'es';
+            document.querySelectorAll('.lang-text').forEach(el => {
+                const text = el.getAttribute(isEs ? 'data-es' : 'data-en');
+                if(text) el.innerHTML = text;
+            });
+        },
+
+        openTab: function(tabId) {
+            document.querySelectorAll('.content-area').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            const map = {'context':0, 'structure':1, 'bank':2, 'practice':3, 'flashcards':4};
+            document.querySelectorAll('.tab-btn')[map[tabId]].classList.add('active');
+        },
+
+        speak: function(text, langCode) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            const voices = window.speechSynthesis.getVoices();
+            const l = langCode || (this.lang === 'es' ? 'es-ES' : 'en-US');
+            u.lang = l;
+            if(l.includes('es')) {
+                u.voice = voices.find(v => v.name.includes('Google Español') || v.name.includes('Monica') || v.lang.includes('es'));
+            } else {
+                u.lang = 'en-US';
+            }
+            window.speechSynthesis.speak(u);
+        },
+
+        renderStructure: function() {
+            ['d', 'e', 's'].forEach(grp => {
+                const c = document.getElementById('stems-' + grp);
+                if(c) {
+                    c.innerHTML = '';
+                    DATA.stems[grp].forEach(item => {
+                        const flip = document.createElement('div');
+                        flip.className = 'mini-flip-card';
+                        flip.onclick = function() { 
+                            this.classList.toggle('flipped'); 
+                            app.speak(this.classList.contains('flipped') ? item.ex : item.inf, 'es'); 
+                        };
+                        flip.innerHTML = `
+                            <div class="mini-flip-inner">
+                                <div class="mini-front">${item.inf}</div>
+                                <div class="mini-back">${item.stem}-</div>
+                            </div>
+                        `;
+                        c.appendChild(flip);
+                    });
+                }
+            });
+        },
+
+        openModal: function(grp) {
+            const data = DATA.explanations[grp];
+            const titleEl = document.getElementById('modal-title');
+            const iconEl = document.getElementById('modal-icon');
+            const bodyEl = document.getElementById('modal-body');
+            
+            if(titleEl && bodyEl) {
+                const info = this.lang === 'es' ? data.title.es : data.title.en;
+                titleEl.innerText = info;
+                iconEl.innerText = data.icon;
+                bodyEl.innerHTML = this.lang === 'es' ? data.body.es : data.body.en;
+                document.getElementById('info-modal').style.display = 'flex';
+                this.speak(document.getElementById('modal-body').innerText, this.lang === 'es' ? 'es' : 'en');
+            }
+        },
+        closeModal: function() { 
+            const m = document.getElementById('info-modal');
+            if(m) m.style.display = 'none'; 
+            window.speechSynthesis.cancel(); 
+        },
+
+        // FIXED: Defined renderBank properly
+        renderBank: function(cat = 'all') {
+            document.querySelectorAll('.filter-pill').forEach(b => {
+                // simple visual toggle for demo
+                b.classList.remove('active');
+                if(b.innerText.toLowerCase().includes(cat === 'all' ? 'todos' : (cat==='polite'?'cortes':cat))) b.classList.add('active');
+            });
+            const c = document.getElementById('bank-container');
+            if(c) {
+                c.innerHTML = '';
+                const items = cat === 'all' ? DATA.bank : DATA.bank.filter(i => i.cat === cat);
+                items.forEach(item => {
+                    let main = this.lang === 'es' ? item.es : item.en;
+                    let sub = this.lang === 'es' ? item.en : item.es;
+                    let badgeColor = item.tag === 'class-polite' ? 'tag-polite' : (item.tag === 'class-dreams' ? 'tag-dreams' : 'tag-pro');
+                    
+                    c.innerHTML += `
+                    <div class="scenario-card" onclick="app.speak('${main}','${this.lang==='es'?'es':'en'}')">
+                        <span class="sc-tag ${badgeColor}">${item.cat}</span>
+                        <div class="sc-icon">${item.icon}</div>
+                        <div class="sc-es">${main}</div>
+                        <div class="sc-en">${sub}</div>
+                        <div class="sc-play"><i class="fas fa-volume-up"></i></div>
+                    </div>`;
+                });
+            }
+        },
+
+        filterBank: function(cat) {
+            this.renderBank(cat);
+        },
+
+        renderQuiz: function() {
+            const q = DATA.quiz[this.state.quizIdx % DATA.quiz.length];
+            const p = document.getElementById('quiz-progress');
+            const c = document.getElementById('quiz-content');
+            
+            if(p && c) {
+                p.innerText = `${(this.state.quizIdx % DATA.quiz.length) + 1}/20`;
+                let txt = this.lang === 'es' ? q.q : q.q_en;
+                let sub = this.lang === 'es' ? q.sub : q.sub_en; 
+
+                let html = `<div style="font-size:1.1rem; font-weight:bold; margin-bottom:5px;">${txt}</div>
+                            <div style="font-size:0.9rem; color:#777; margin-bottom:15px; font-style:italic;">${sub}</div>`;
+                
+                q.opts.forEach((o, i) => {
+                    html += `<div class="quiz-opt" onclick="app.checkQuiz(this, ${i}, ${q.a})">${o}</div>`;
+                });
+                c.innerHTML = html;
+            }
+        },
+
+        checkQuiz: function(el, i, a) {
+            if(el.classList.contains('correct') || el.classList.contains('incorrect')) return;
+            if(i === a) { el.classList.add('correct'); this.state.quizScore++; app.speak("Correcto", this.lang==='es'?'es':'en'); }
+            else { el.classList.add('incorrect'); app.speak("Incorrecto", this.lang==='es'?'es':'en'); }
+            
+            const s = document.getElementById('quiz-score');
+            if(s) s.innerText = (this.lang==='es'?'Puntos: ':'Score: ') + this.state.quizScore;
+            
+            setTimeout(() => { this.state.quizIdx++; this.renderQuiz(); }, 1500);
+        },
+
+        renderStory: function() {
+            const idx = this.state.storyIdx % DATA.stories.length;
+            const s = DATA.stories[idx];
+            const c = document.getElementById('story-container');
+            const ctr = document.getElementById('story-counter');
+            
+            if(c && ctr) {
+                ctr.innerText = `${(this.state.storyIdx % DATA.stories.length)+1}/${DATA.stories.length}`;
+                
+                let title = this.lang === 'es' ? s.title : s.title_en;
+                let raw = this.lang === 'es' ? s.text : s.text_en;
+                let clean = raw.replace(/\{\d+\}/g, "espacio").replace(/'/g, "\\'");
+
+                let html = `<div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <h4 style="margin:0; color:var(--soul-purple);">${title}</h4>
+                        <button class="emoji-btn" style="width:30px; height:30px; font-size:1rem;" onclick="app.speak('${clean}', '${this.lang==='es'?'es':'en'}')">🔊</button>
+                    </div>`;
+
+                let txt = raw;
+                for(let k in s.opts) {
+                    let sel = `<select id="s-${k}" class="story-select"><option>?</option>`;
+                    s.opts[k].forEach(o => sel += `<option>${o}</option>`);
+                    sel += `</select>`;
+                    txt = txt.replace(`{${k}}`, sel);
+                }
+                c.innerHTML = html + txt;
+            }
+        },
+
+        checkStory: function() {
+            const s = DATA.stories[this.state.storyIdx % DATA.stories.length];
+            for(let k in s.ans) {
+                let el = document.getElementById(`s-${k}`);
+                if(el && el.value === s.ans[k]) { el.style.borderColor='var(--soul-green)'; el.style.color='var(--soul-green)'; }
+                else if(el) { el.style.borderColor='var(--soul-red)'; el.style.color='var(--soul-red)'; }
+            }
+        },
+        nextStory: function() { this.state.storyIdx++; this.renderStory(); },
+        prevStory: function() { if(this.state.storyIdx>0) this.state.storyIdx--; this.renderStory(); },
+
+        renderDrag: function() {
+            const c = document.getElementById('drag-source');
+            if(c) {
+                c.innerHTML = '';
+                DATA.drag.forEach(d => {
+                    let div = document.createElement('div');
+                    div.className = 'drag-item';
+                    div.innerText = d.text;
+                    div.dataset.type = d.type;
+                    div.onclick = (e) => this.selectDrag(e.target);
+                    c.appendChild(div);
+                });
+            }
+        },
+        selectDrag: function(el) {
+            if(this.state.dragSelected) this.state.dragSelected.classList.remove('selected');
+            this.state.dragSelected = el;
+            el.classList.add('selected');
+            this.speak(el.innerText, 'es');
+        },
+        handleDrop: function(type) {
+            if(!this.state.dragSelected) return;
+            const el = this.state.dragSelected;
+            const fb = document.getElementById('drag-feedback');
+            
+            if(el.dataset.type === type) {
+                document.getElementById('dz-'+type).appendChild(el);
+                el.classList.remove('selected');
+                el.onclick = null;
+                el.style.background = type==='regular' ? 'var(--soul-green)' : 'var(--soul-red)';
+                el.style.color = 'white';
+                this.state.dragSelected = null;
+                if(fb) { fb.innerText = "¡Correcto!"; fb.style.color = "var(--soul-green)"; }
+            } else {
+                if(fb) { fb.innerText = "Inténtalo de nuevo"; fb.style.color = "var(--soul-red)"; }
+            }
+        },
+
+        renderFlashcard: function() {
+            const wrap = document.getElementById('fc-wrapper');
+            const f = document.getElementById('fc-card-front');
+            const b = document.getElementById('fc-card-back');
+            const ctr = document.getElementById('fc-counter');
+            const aud = document.getElementById('fc-audio-btn');
+
+            if(wrap && f && b && ctr && aud) {
+                wrap.classList.remove('is-flipped');
+                setTimeout(() => {
+                    const item = DATA.flashcards[this.state.fcIdx % DATA.flashcards.length];
+                    let front = this.lang === 'es' ? item.es : item.en;
+                    let back = this.lang === 'es' ? item.en : item.es;
+                    
+                    f.innerText = front;
+                    b.innerText = back;
+                    ctr.innerText = `${(this.state.fcIdx % DATA.flashcards.length) + 1}/${DATA.flashcards.length}`;
+                    
+                    aud.onclick = (e) => {
+                        e.stopPropagation();
+                        this.speak(back, this.lang === 'es' ? 'en' : 'es');
+                    };
+                }, 300);
+            }
+        },
+        nextCard: function() { this.state.fcIdx++; this.renderFlashcard(); },
+        prevCard: function() { if(this.state.fcIdx>0) this.state.fcIdx--; this.renderFlashcard(); }
+    };
+
+    document.getElementById('fc-wrapper').onclick = (e) => {
+        if(!e.target.closest('.emoji-btn')) document.getElementById('fc-wrapper').classList.toggle('is-flipped');
+    };
+
+    window.onload = () => app.init();
+</script>
+</body>
+</html>
